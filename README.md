@@ -15,6 +15,7 @@ Afterimage turns independent application log files into a correlated incident ti
 - JSON objects, JSON arrays, JSONL, and timestamped plaintext ingestion.
 - UTC-aware timestamps, normalized severity, stable event IDs, and preserved custom attributes.
 - Cross-service correlation by trace ID and request ID.
+- Ordered event-flow reconstruction with shared-context evidence and cross-service transition metrics.
 - Detection of error bursts, per-source telemetry gaps, and elevated error ratios.
 - Service-level health summaries, normalized recurring-failure fingerprints, and trace-duration statistics.
 - Standalone HTML report with anomaly summaries and interactive timeline filtering.
