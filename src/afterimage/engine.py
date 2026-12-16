@@ -19,16 +19,15 @@ def reconstruct(
     """Build a deterministic incident view from normalized events."""
     ordered = sorted(events, key=lambda e: (e.timestamp, e.event_id))
     groups = correlate(ordered)
+    causal_links = build_causal_links(ordered)
     levels = Counter(event.level for event in ordered)
     metadata = {
         "event_count": len(ordered),
         "source_count": len({event.source for event in ordered}),
         "level_counts": dict(sorted(levels.items())),
         "correlation_group_count": len(groups),
-        "causal_links": build_causal_links(ordered),
-        "cross_service_links": sum(
-            link["cross_service"] for link in build_causal_links(ordered)
-        ),
+        "causal_links": causal_links,
+        "cross_service_links": sum(link["cross_service"] for link in causal_links),
         "diagnostics": build_diagnostics(ordered),
     }
     return Incident(
