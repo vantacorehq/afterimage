@@ -24,6 +24,7 @@ input{width:100%;padding:10px;background:#0b1020;border:1px solid var(--line);bo
 <section class="stats" id="stats"></section><section class="card"><h2>Detected anomalies</h2><div id="anomalies"></div></section>
 <section class="card"><h2>Service diagnostics</h2><div id="diagnostics"></div></section>
 <section class="card"><h2>Cross-service event flow</h2><div id="causal"></div></section>
+<section class="card"><h2>Service dependency graph</h2><div id="service-graph"></div></section>
 <section class="card"><h2>Event timeline</h2><input id="filter" placeholder="Filter by message, source, level, trace ID…"><div id="timeline"></div></section>
 </main><script>
 const data=""" + payload + """;
@@ -46,6 +47,11 @@ el("causal").innerHTML=causal.length
  ? '<div class="muted">'+esc(data.metadata?.cross_service_links||0)+' cross-service transitions · edges indicate shared trace/request context and time order, not proven causation</div>'
    + causal.map(link=>'<div class="event"><strong>'+esc(link.from_service)+'</strong><span>→ '+esc(link.to_service)+'</span><span>'+esc(link.from)+' → '+esc(link.to)+' · '+esc(link.elapsed_seconds)+'s · '+esc(link.shared_context.map(item=>item.kind+': '+item.id).join(', '))+'</span></div>').join("")
  : '<p class="muted">No shared trace or request context links were found.</p>';
+const graph=data.metadata?.service_graph||{nodes:[],edges:[]};
+el("service-graph").innerHTML=graph.edges?.length
+ ? '<div class="muted">'+esc(graph.nodes.length)+' services · '+esc(graph.edges.length)+' directed dependencies · observed correlation transitions</div>'
+   + graph.edges.map(edge=>'<div class="event"><strong>'+esc(edge.from)+'</strong><span>→ '+esc(edge.to)+'</span><span>'+esc(edge.transition_count)+' transitions · mean '+esc(edge.mean_elapsed_seconds)+'s · max '+esc(edge.max_elapsed_seconds)+'s · '+esc(edge.trace_count)+' trace / '+esc(edge.request_count)+' request evidence</span></div>').join("")
+ : '<p class="muted">No service dependencies could be derived from shared trace/request context.</p>';
 function draw(){const q=el("filter").value.toLowerCase();const shown=events.filter(e=>[e.message,e.source,e.level,e.trace_id,e.request_id].join(" ").toLowerCase().includes(q));
 el("timeline").innerHTML=shown.map(e=>'<div class="event"><span class="time">'+esc(new Date(e.timestamp).toLocaleString())+'</span><span class="level '+esc(e.level)+'">'+esc(e.level)+'</span><span><strong>'+esc(e.source)+'</strong> — '+esc(e.message)+'<div class="muted">'+(e.trace_id?'trace: '+esc(e.trace_id):'')+' '+(e.request_id?'request: '+esc(e.request_id):'')+'</div></span></div>').join("")||'<p class="muted">No matching events.</p>';}
 el("filter").addEventListener("input",draw);draw();
