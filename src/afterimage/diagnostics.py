@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from datetime import datetime
 from typing import Any
 
 from .models import Event
