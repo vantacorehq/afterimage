@@ -12,7 +12,7 @@ Afterimage turns independent application log files into a correlated incident ti
 
 ## Capabilities
 
-- JSON, JSONL, and timestamped plaintext ingestion.
+- JSON objects, JSON arrays, JSONL, and timestamped plaintext ingestion.
 - UTC-aware timestamps, normalized severity, stable event IDs, and preserved custom attributes.
 - Cross-service correlation by trace ID and request ID.
 - Detection of error bursts, per-source telemetry gaps, and elevated error ratios.
