@@ -1,4 +1,5 @@
 from datetime import timezone
+
 import pytest
 from afterimage.parsers import parse_json_line, parse_text_line
 
