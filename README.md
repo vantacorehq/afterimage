@@ -2,6 +2,10 @@
 
 **Incident reconstruction for noisy, fragmented logs.**
 
+![Afterimage CLI walkthrough](https://raw.githubusercontent.com/vantacorehq/afterimage/demo-media/docs/media/afterimage-cli.gif)
+
+
+
 Afterimage turns independent application log files into a correlated incident timeline. It normalizes records, groups events by trace and request identifiers, detects temporal gaps and concentrated failures, and produces a self-contained HTML report that opens locally.
 
 ## Capabilities
