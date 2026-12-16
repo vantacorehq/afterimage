@@ -1,0 +1,72 @@
+# AFTERIMAGE
+
+**Incident reconstruction for noisy, fragmented logs.**
+
+Afterimage turns independent application log files into a correlated incident timeline. It normalizes records, groups events by trace and request identifiers, detects temporal gaps and concentrated failures, and produces a self-contained HTML report that opens locally.
+
+## Capabilities
+
+- JSON, JSONL, and timestamped plaintext ingestion.
+- UTC-aware timestamps, normalized severity, stable event IDs, and preserved custom attributes.
+- Cross-service correlation by trace ID and request ID.
+- Detection of error bursts, per-source telemetry gaps, and elevated error ratios.
+- Standalone HTML report with anomaly summaries and interactive timeline filtering.
+- Strict ingestion mode and machine-readable CLI summaries.
+- Local-first processing: no server, external assets, or telemetry upload.
+
+## Quick start
+
+Requires Python 3.11+.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+afterimage analyze examples/sample.jsonl --output incident.html
+```
+
+Open `incident.html` in a browser. It is a single self-contained file.
+
+Windows activation: `.venv\\Scripts\\activate`.
+
+## CLI
+
+```bash
+afterimage analyze service-a.jsonl service-b.log \
+  --gap-threshold 45 --burst-window 12 --burst-min-errors 4 \
+  --output reports/incident.html --json-summary
+```
+
+Options: `-o/--output`, `--strict`, `--gap-threshold`, `--burst-window`, `--burst-min-errors`, and `--json-summary`.
+
+JSON records accept `timestamp` (also `time` / `@timestamp`), `message` (also `msg`), `level` (also `severity`), plus optional `source`, `service`, `trace_id`, and `request_id`. Camel-case trace/request IDs are recognized. Numeric timestamps are Unix seconds; millisecond epochs are detected automatically. Unrecognized fields are retained as attributes.
+
+Plaintext format:
+
+```text
+2026-12-01 10:00:00 ERROR gateway: upstream timeout
+```
+
+Malformed lines are reported and skipped by default. Use `--strict` to fail immediately.
+
+## Development
+
+```bash
+python -m pip install -e ".[dev]"
+ruff check .
+mypy src/afterimage
+pytest --cov=afterimage --cov-report=term-missing
+```
+
+GitHub Actions runs linting, strict typing, and tests on Python 3.11–3.13.
+
+## Pipeline
+
+1. Parsers convert source records into immutable typed events.
+2. The engine orders events and builds trace/request correlation groups.
+3. Detection passes identify temporal and severity patterns.
+4. The renderer embeds the analysis in a standalone report.
+
+## License
+
+MIT.
