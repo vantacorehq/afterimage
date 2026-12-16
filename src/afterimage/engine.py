@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from .causal import build_causal_links
+from .causal import build_causal_links, build_service_graph
 
 from .analysis import correlate, detect_anomalies
 from .diagnostics import build_diagnostics
@@ -20,6 +20,7 @@ def reconstruct(
     ordered = sorted(events, key=lambda e: (e.timestamp, e.event_id))
     groups = correlate(ordered)
     causal_links = build_causal_links(ordered)
+    service_graph = build_service_graph(causal_links)
     levels = Counter(event.level for event in ordered)
     metadata = {
         "event_count": len(ordered),
@@ -28,6 +29,7 @@ def reconstruct(
         "correlation_group_count": len(groups),
         "causal_links": causal_links,
         "cross_service_links": sum(link["cross_service"] for link in causal_links),
+        "service_graph": service_graph,
         "diagnostics": build_diagnostics(ordered),
     }
     return Incident(
