@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from collections import Counter
 
+from .causal import build_causal_links
+
 from .analysis import correlate, detect_anomalies
 from .diagnostics import build_diagnostics
 from .models import Event, Incident
@@ -23,6 +25,10 @@ def reconstruct(
         "source_count": len({event.source for event in ordered}),
         "level_counts": dict(sorted(levels.items())),
         "correlation_group_count": len(groups),
+        "causal_links": build_causal_links(ordered),
+        "cross_service_links": sum(
+            link["cross_service"] for link in build_causal_links(ordered)
+        ),
         "diagnostics": build_diagnostics(ordered),
     }
     return Incident(
