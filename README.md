@@ -6,6 +6,20 @@
 
 ![Afterimage CLI walkthrough](https://raw.githubusercontent.com/vantacorehq/afterimage/demo-media/docs/media/afterimage-cli.gif)
 
+<details open>
+<summary><strong>Explore AFTERIMAGE</strong> · expand or collapse</summary>
+
+| Section | What you will find |
+|---|---|
+| [Capabilities](#capabilities) | Ingestion, correlation, anomaly detection |
+| [Quick start](#quick-start) | Install and generate a report |
+| [Interactive report](#the-report) | Filter events and inspect service transitions |
+| [CLI](#cli) | Thresholds and strict mode |
+| [Architecture](#architecture) | Processing pipeline |
+| [Development](#development) | Lint, type checks, tests |
+
+</details>
+
 
 
 Afterimage turns independent application log files into a correlated incident timeline. It normalizes records, groups events by trace and request identifiers, detects temporal gaps and concentrated failures, and produces a self-contained HTML report that opens locally.
@@ -16,9 +30,10 @@ Afterimage turns independent application log files into a correlated incident ti
 - UTC-aware timestamps, normalized severity, stable event IDs, and preserved custom attributes.
 - Cross-service correlation by trace ID and request ID.
 - Ordered event-flow reconstruction with shared-context evidence and cross-service transition metrics.
+- Directed service dependency graph with transition counts, mean/max latency, and trace/request evidence counts.
 - Detection of error bursts, per-source telemetry gaps, and elevated error ratios.
 - Service-level health summaries, normalized recurring-failure fingerprints, and trace-duration statistics.
-- Standalone HTML report with anomaly summaries and interactive timeline filtering.
+- Standalone HTML report with anomaly summaries, interactive timeline filtering, and service dependency summaries.
 - Strict ingestion mode and machine-readable CLI summaries.
 - Local-first processing: no server, external assets, or telemetry upload.
 
@@ -34,6 +49,12 @@ afterimage analyze examples/sample.jsonl --output incident.html
 ```
 
 Open `incident.html` in a browser. It is a single self-contained file.
+
+## The report
+
+Filter the timeline immediately by message, source, severity, trace ID, or request ID. Inspect service health, recurring failure signatures, ordered cross-service transitions, and aggregated dependency edges with observed transition counts and latency statistics.
+
+> Shared trace/request context plus timestamp order is correlation evidence, not proof of causation or a definitive root-cause diagnosis.
 
 Windows activation: `.venv\\Scripts\\activate`.
 
@@ -56,6 +77,20 @@ Plaintext format:
 ```
 
 Malformed lines are reported and skipped by default. Use `--strict` to fail immediately.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[JSON / JSONL / plaintext] --> B[Normalize events]
+    B --> C[Trace + request correlation]
+    C --> D[Anomaly detection]
+    C --> E[Event-flow links]
+    E --> F[Service graph aggregation]
+    D --> G[Incident metadata]
+    F --> G
+    G --> H[Standalone HTML report]
+```
 
 ## Development
 
