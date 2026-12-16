@@ -33,7 +33,7 @@ def detect_anomalies(events: list[Event], gap_threshold_seconds: float = 30.0,
     for event in ordered:
         by_source[event.source].append(event)
     for source, items in by_source.items():
-        for previous, current in zip(items, items[1:]):
+        for previous, current in zip(items, items[1:], strict=False):
             gap = (current.timestamp - previous.timestamp).total_seconds()
             if gap > gap_threshold_seconds:
                 anomalies.append(Anomaly("temporal_gap", "medium",
