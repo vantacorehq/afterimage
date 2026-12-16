@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+
 import pytest
 from afterimage.analysis import correlate, detect_anomalies
 from afterimage.models import Event
