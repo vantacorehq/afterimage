@@ -61,22 +61,51 @@ def parse_text_line(raw: str, source: str, line: int) -> Event:
                  fields["message"].strip(), f"{Path(source).name}:{line}")
 
 def parse_file(path: str | Path, strict: bool = False) -> tuple[list[Event], list[str]]:
+    """Parse JSON documents, JSONL records, and timestamped plaintext logs."""
     file_path = Path(path)
+    text = file_path.read_text(encoding="utf-8-sig")
     events: list[Event] = []
     errors: list[str] = []
-    with file_path.open("r", encoding="utf-8-sig") as handle:
-        for line_number, raw in enumerate(handle, 1):
-            if not raw.strip():
-                continue
+
+    stripped = text.lstrip()
+    if stripped.startswith(("[", "{")):
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError:
+            document = None
+        if isinstance(document, dict):
             try:
-                event = (parse_json_line(raw, str(file_path), line_number) if raw.lstrip().startswith("{")
-                         else parse_text_line(raw, str(file_path), line_number))
-                events.append(event)
-            except (ValueError, TypeError, json.JSONDecodeError) as exc:
-                message = f"{file_path}:{line_number}: {exc}"
+                return [_event_from_mapping(document, str(file_path), 1)], []
+            except (ValueError, TypeError) as exc:
+                message = f"{file_path}:1: {exc}"
                 if strict:
                     raise ValueError(message) from exc
-                errors.append(message)
+                return [], [message]
+        if isinstance(document, list):
+            for index, item in enumerate(document, 1):
+                try:
+                    if not isinstance(item, dict):
+                        raise ValueError("JSON array entries must be objects")
+                    events.append(_event_from_mapping(item, str(file_path), index))
+                except (ValueError, TypeError) as exc:
+                    message = f"{file_path}:{index}: {exc}"
+                    if strict:
+                        raise ValueError(message) from exc
+                    errors.append(message)
+            return events, errors
+
+    for line_number, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            event = (parse_json_line(raw, str(file_path), line_number) if raw.lstrip().startswith("{")
+                     else parse_text_line(raw, str(file_path), line_number))
+            events.append(event)
+        except (ValueError, TypeError, json.JSONDecodeError) as exc:
+            message = f"{file_path}:{line_number}: {exc}"
+            if strict:
+                raise ValueError(message) from exc
+            errors.append(message)
     return events, errors
 
 def parse_files(paths: Iterable[str | Path], strict: bool = False) -> tuple[list[Event], list[str]]:
