@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-01T10:00:00Z","level":"INFO","service":"edge","source":"gateway","message":"request accepted","trace_id":"tr-100","request_id":"rq-100"}
+{"timestamp":"2026-12-01T10:00:01Z","level":"INFO","service":"orders","source":"orders-api","message":"order validation started","trace_id":"tr-100","request_id":"rq-100"}
+{"timestamp":"2026-12-01T10:00:02Z","level":"ERROR","service":"orders","source":"orders-api","message":"inventory database timeout","trace_id":"tr-100","request_id":"rq-100","region":"eu-west"}
+{"timestamp":"2026-12-01T10:00:03Z","level":"ERROR","service":"orders","source":"orders-api","message":"retry failed","trace_id":"tr-101","request_id":"rq-101"}
+{"timestamp":"2026-12-01T10:00:04Z","level":"ERROR","service":"payments","source":"payments-worker","message":"upstream unavailable","trace_id":"tr-102","request_id":"rq-102"}
+{"timestamp":"2026-12-01T10:00:05Z","level":"ERROR","service":"payments","source":"payments-worker","message":"retry exhausted","trace_id":"tr-103","request_id":"rq-103"}
+{"timestamp":"2026-12-01T10:00:06Z","level":"ERROR","service":"payments","source":"payments-worker","message":"queue delivery failed","trace_id":"tr-104","request_id":"rq-104"}
+{"timestamp":"2026-12-01T10:00:07Z","level":"INFO","service":"edge","source":"gateway","message":"health check complete","trace_id":"tr-105"}
