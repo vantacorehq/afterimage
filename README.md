@@ -16,6 +16,7 @@ Afterimage turns independent application log files into a correlated incident ti
 - UTC-aware timestamps, normalized severity, stable event IDs, and preserved custom attributes.
 - Cross-service correlation by trace ID and request ID.
 - Detection of error bursts, per-source telemetry gaps, and elevated error ratios.
+- Service-level health summaries, normalized recurring-failure fingerprints, and trace-duration statistics.
 - Standalone HTML report with anomaly summaries and interactive timeline filtering.
 - Strict ingestion mode and machine-readable CLI summaries.
 - Local-first processing: no server, external assets, or telemetry upload.
@@ -71,7 +72,8 @@ GitHub Actions runs linting, strict typing, and tests on Python 3.11–3.13.
 1. Parsers convert source records into immutable typed events.
 2. The engine orders events and builds trace/request correlation groups.
 3. Detection passes identify temporal and severity patterns.
-4. The renderer embeds the analysis in a standalone report.
+4. Service diagnostics aggregate error ratios, repeated failure signatures, and trace durations.
+5. The renderer embeds the analysis in a standalone report.
 
 ## License
 
