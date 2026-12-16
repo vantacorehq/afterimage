@@ -1,5 +1,7 @@
 # AFTERIMAGE
 
+[![CI](https://github.com/vantacorehq/afterimage/actions/workflows/ci.yml/badge.svg)](https://github.com/vantacorehq/afterimage/actions/workflows/ci.yml) [![Demo GIF](https://img.shields.io/badge/demo-live%20CLI%20GIF-7aaeff)](https://github.com/vantacorehq/afterimage/tree/demo-media/docs/media)
+
 **Incident reconstruction for noisy, fragmented logs.**
 
 ![Afterimage CLI walkthrough](https://raw.githubusercontent.com/vantacorehq/afterimage/demo-media/docs/media/afterimage-cli.gif)
