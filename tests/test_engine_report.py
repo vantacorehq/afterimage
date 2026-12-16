@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+
 from afterimage.engine import reconstruct
 from afterimage.models import Event
 from afterimage.report import render_html
