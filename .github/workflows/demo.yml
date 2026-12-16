@@ -1,0 +1,32 @@
+name: Build demo GIF
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project and image renderer
+        run: python -m pip install -e . pillow
+      - name: Generate walkthrough from real CLI output
+        run: python scripts/build_demo.py
+      - name: Publish generated GIF to demo-media branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan demo-media
+          git rm -rf .
+          mkdir -p docs/media
+          cp /tmp/afterimage-cli.gif docs/media/afterimage-cli.gif
+          git add docs/media/afterimage-cli.gif
+          git commit -m "Publish generated Afterimage CLI walkthrough"
+          git push --force origin demo-media
