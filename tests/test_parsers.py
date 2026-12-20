@@ -55,11 +55,11 @@ def test_same_basename_files_keep_distinct_event_identity(tmp_path):
     first = first_dir / "events.jsonl"
     second = second_dir / "events.jsonl"
     first.write_text(
-        '{"timestamp":"2026-01-01T00:00:00Z","message":"request received","trace_id":"trace-1","service":"gateway"}\\n',
+        '{"timestamp":"2026-01-01T00:00:00Z","message":"request received","trace_id":"trace-1","service":"gateway"}\n',
         encoding="utf-8",
     )
     second.write_text(
-        '{"timestamp":"2026-01-01T00:00:01Z","message":"request handled","trace_id":"trace-1","service":"worker"}\\n',
+        '{"timestamp":"2026-01-01T00:00:01Z","message":"request handled","trace_id":"trace-1","service":"worker"}\n',
         encoding="utf-8",
     )
 
