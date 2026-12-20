@@ -56,7 +56,7 @@ Filter the timeline immediately by message, source, severity, trace ID, or reque
 
 > Shared trace/request context plus timestamp order is correlation evidence, not proof of causation or a definitive root-cause diagnosis.
 
-Windows activation: `.venv\\Scripts\\activate`.
+Windows activation: PowerShell — `.venv\Scripts\Activate.ps1`; Command Prompt — `.venv\Scripts\activate.bat`.
 
 ## CLI
 
