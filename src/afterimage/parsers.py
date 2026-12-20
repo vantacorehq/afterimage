@@ -70,7 +70,7 @@ def _event_from_mapping(item: dict[str, Any], source: str, line: int) -> Event:
         source=str(item.get("source") or item.get("logger") or source),
         level=str(item.get("level") or item.get("severity") or "INFO").upper(),
         message=message,
-        event_id=str(item.get("event_id") or item.get("id") or f"{Path(source).name}:{line}"),
+        event_id=str(item.get("event_id") or item.get("id") or f"{source}:{line}"),
         trace_id=_optional(item.get("trace_id", item.get("traceId"))),
         request_id=_optional(item.get("request_id", item.get("requestId"))),
         service=_optional(item.get("service")),
@@ -98,7 +98,7 @@ def parse_text_line(raw: str, source: str, line: int) -> Event:
         fields["source"].strip(),
         fields["level"].upper().replace("WARNING", "WARN"),
         fields["message"].strip(),
-        f"{Path(source).name}:{line}",
+        f"{source}:{line}",
     )
 
 
