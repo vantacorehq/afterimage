@@ -8,7 +8,7 @@ from pathlib import Path
 from afterimage.engine import reconstruct
 from afterimage.parsers import parse_file
 
-EVENTS = 20_000
+EVENTS = 5_000
 SAMPLES = 21
 
 
