@@ -28,3 +28,13 @@ jobs:
         run: mypy src/afterimage
       - name: Tests
         run: pytest --cov=afterimage --cov-report=term-missing
+      - name: Run incident ingestion and reconstruction benchmark
+        if: matrix.python-version == '3.12'
+        run: python bench_afterimage.py | tee afterimage-benchmark.txt
+      - name: Upload incident benchmark measurements
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: afterimage-benchmarks
+          path: afterimage-benchmark.txt
+          retention-days: 30
