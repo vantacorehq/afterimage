@@ -103,9 +103,10 @@ python -m pip install -e ".[dev]"
 ruff check .
 mypy src/afterimage
 pytest --cov=afterimage --cov-report=term-missing
+python bench_afterimage.py
 ```
 
-GitHub Actions runs linting, strict typing, and tests on Python 3.11–3.13.
+GitHub Actions runs linting, strict typing, and tests on Python 3.11–3.13. The Python 3.12 job also benchmarks JSONL ingestion and incident reconstruction over 20,000 deterministic events, reporting p50/p99 latency and p50 throughput; CI archives the output.
 
 ## Pipeline
 
