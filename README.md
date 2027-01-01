@@ -4,7 +4,7 @@
   <img src="docs/architecture.svg" alt="Visual regression pipeline" width="100%">
 </p>
 
-[![CI](https://github.com/vantacorehq/afterimage/actions/workflows/ci.yml/badge.svg)](https://github.com/vantacorehq/afterimage/actions/workflows/ci.yml) [![Demo GIF](https://img.shields.io/badge/demo-live%20CLI%20GIF-7aaeff)](https://github.com/vantacorehq/afterimage/tree/demo-media/docs/media)
+[![CI](https://github.com/vantacorehq/afterimage/actions/workflows/ci.yml/badge.svg)](https://github.com/vantacorehq/afterimage/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/License-MIT-8A7BDA) [![Demo GIF](https://img.shields.io/badge/demo-live%20CLI%20GIF-7aaeff)](https://github.com/vantacorehq/afterimage/tree/demo-media/docs/media)
 
 **Incident reconstruction for noisy, fragmented logs.**
 
